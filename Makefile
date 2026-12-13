@@ -1,5 +1,10 @@
 GCC = g++
-FLAGS = -pedantic -Wall -Wextra
+FLAGS = -std=c++20 -pedantic -Wall -Wextra -Iinclude
+SOURCES = $(shell find src -name '*.cpp')
 
-main:
-	$(GCC) $(FLAGS) main.cpp -o a.out
+all: a.out
+
+a.out: $(SOURCES)
+	$(GCC) $(FLAGS) $(SOURCES) -o a.out
+
+main: all

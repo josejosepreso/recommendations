@@ -1,1 +1,10 @@
 a.out
+
+/build/
+/cmake-build-*/
+
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
