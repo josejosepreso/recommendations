@@ -1,29 +1,34 @@
 #include "repositories/RecommendationRepository.hpp"
 
 #include "conditions/UserConditions.hpp"
+#include "dao/RecommendationDAO.hpp"
 
 namespace {
-	const Recommendation r1(1, "recommendation 1", RecommendationType{});
-	const Recommendation r2(2, "recommendation 2", RecommendationType{});
-	const Recommendation r3(3, "recommendation 2.1", RecommendationType{});
-	const Recommendation r4(4, "recommendation 3", RecommendationType{});
+
+	const std::map<int, UserPredicate> criteriaById {
+		{ 1, UserConditions::allOf({
+				UserConditions::isPower,
+				UserConditions::isIdEven
+			})
+		},
+		{ 2, UserConditions::allOf({
+				UserConditions::isNotAdmin
+			})
+		},
+		{ 3, UserConditions::allOf({
+				UserConditions::isPower
+			})
+		}
+	};
 
 	std::map<Recommendation, UserPredicate> makeRecommendationsByRole() {
-		return {
-			{ r1, UserConditions::allOf({
-					UserConditions::isAdmin,
-					UserConditions::isIdEven
-				})
-			},
-			{ r2, UserConditions::allOf({
-					UserConditions::isNotAdmin
-				})
-			},
-			{ r3, UserConditions::allOf({
-					UserConditions::isAdmin
-				})
-			}
-		};
+		const Recommendations recommendations = RecommendationDAO::getAll();
+		std::map<Recommendation, UserPredicate> map;
+
+		for (const auto& recommendation : recommendations)
+			map.insert({ recommendation, criteriaById.at(recommendation.getId()) });
+
+		return map;
 	}
 }
 

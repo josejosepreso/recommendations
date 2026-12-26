@@ -27,6 +27,10 @@ std::string Recommendation::toString() const {
 	return std::format("Recommendation[id={},description={},type={}]", id_, description_, type_.toString());
 }
 
+int Recommendation::getId() const {
+	return id_;
+}
+
 RecommendationType Recommendation::getType() const {
 	return type_;
 }

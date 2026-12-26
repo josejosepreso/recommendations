@@ -1,20 +1,38 @@
 #pragma once
 
-#include <map>
 #include <string>
 
-namespace UserTypes {
-	enum class Type {
-		ADMIN,
-		REGULAR
-	};
+class UserType {
+public:
+	UserType() = default;
 
-	static const std::map<Type, std::string> typesStr = {
-		{ Type::ADMIN, "ADMIN" },
-		{ Type::REGULAR, "REGULAR" }
-	};
+	std::string getName() const;
 
-	inline std::string toString(const Type type) {
-		return typesStr.at(type);
-	}
-}
+	void setId(int id);
+	void setName(std::string name);
+	void setDescription(std::string description);
+
+	std::string toString() const;
+
+	class UserTypeBuilder;
+	static UserTypeBuilder builder();
+
+private:
+	int id_;
+	std::string name_;
+	std::string description_;
+};
+
+class UserType::UserTypeBuilder {
+public:
+	UserTypeBuilder& id(int id);
+	UserTypeBuilder& name(std::string name);
+	UserTypeBuilder& description(std::string description);
+
+	UserType build() const;
+
+private:
+	int id_;
+	std::string name_;
+	std::string description_;
+};

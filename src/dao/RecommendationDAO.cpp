@@ -2,11 +2,9 @@
 #include "domain/Recommendation.hpp"
 #include "util/DBConnection.hpp"
 
-#include <vector>
 #include <pqxx/pqxx>
 
 Recommendations RecommendationDAO::getAll() {
-  DBConnection& db{ DBConnection::getInstance() };
 
   const std::string sql =
     "select r.recommendation_id as recommendation_id, \
@@ -17,6 +15,8 @@ Recommendations RecommendationDAO::getAll() {
     from recommendations.recommendations r \
     inner join recommendations.recommendation_types rt \
     on r.recommendation_type_id = rt.id";
+
+  DBConnection& db{ DBConnection::getInstance() };
 
   pqxx::result r{ db.query(sql) };
 

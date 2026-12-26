@@ -17,6 +17,7 @@ public:
 	std::string toString() const;
 
 	bool operator <(const Recommendation& other) const;
+	int getId() const;
 	RecommendationType getType() const;
 
 	class RecommendationBuilder;

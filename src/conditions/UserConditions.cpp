@@ -3,12 +3,12 @@
 #include <algorithm>
 
 namespace UserConditions {
-	bool isAdmin(const User& user) {
-		return user.getUserType() == UserTypes::Type::ADMIN;
+	bool isPower(const User& user) {
+		return user.getUserType().getName() == "POWER";
 	}
 
 	bool isNotAdmin(const User& user) {
-		return !isAdmin(user);
+		return !isPower(user);
 	}
 
 	bool isIdEven(const User& user) {
