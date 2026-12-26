@@ -10,9 +10,13 @@ using Recommendations = std::vector<Recommendation>;
 
 class RecommendationRepository {
 public:
-	RecommendationRepository();
 	Recommendations getForUser(const User& user) const;
+	static RecommendationRepository& getInstance();
+
+protected:
+	RecommendationRepository();
 
 private:
 	std::map<Recommendation, UserPredicate> recommendationsByRole_;
+	static RecommendationRepository instance_;
 };

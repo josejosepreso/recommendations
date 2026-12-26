@@ -45,3 +45,8 @@ Recommendations RecommendationRepository::getForUser(const User& user) const {
 
 	return recommendations;
 }
+
+RecommendationRepository& RecommendationRepository::getInstance() {
+	static RecommendationRepository instance;
+	return instance;
+}

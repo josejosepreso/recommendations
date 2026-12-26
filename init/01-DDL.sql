@@ -18,6 +18,7 @@ CREATE TABLE recommendations.recommendation_types (
 
 CREATE TABLE recommendations.recommendations (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    recommendation_id INTEGER NOT NULL,
     description TEXT NOT NULL,
     recommendation_type_id INTEGER NOT NULL,
     CONSTRAINT fk_recommendation_type

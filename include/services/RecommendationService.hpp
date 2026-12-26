@@ -4,8 +4,9 @@
 
 class RecommendationService {
 public:
+	RecommendationService();
 	Recommendations getRecommendationsByUser(const User& user) const;
 
 private:
-	RecommendationRepository repository_;
+	RecommendationRepository& repository_;
 };
