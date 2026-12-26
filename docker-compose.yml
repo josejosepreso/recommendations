@@ -1,8 +1,13 @@
 services:
   recommendations:
     build: .
+    environment:
+      PG_USERNAME: ${PG_USERNAME}
+      PG_PASSWORD: ${PG_PASSWORD}
+      PG_HOST: "recommendations-db"
+      PG_PORT: "5432"
 
-  pg:
+  recommendations-db:
     image: postgres:latest
     container_name: db
     restart: always

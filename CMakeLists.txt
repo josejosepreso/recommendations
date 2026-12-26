@@ -15,6 +15,9 @@ add_executable(recommendations
 	src/repositories/RecommendationRepository.cpp
 	src/reports/RecommendationReport.cpp
 	src/reports/OFRecommendationsReport.cpp
+	src/dao/RecommendationDAO.cpp
+	src/util/DBConnection.cpp
 )
 
+target_link_libraries(recommendations pqxx)
 target_include_directories(recommendations PRIVATE include)
