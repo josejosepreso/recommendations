@@ -1,30 +1,35 @@
 #pragma once
 
-#include <map>
 #include <string>
 
-// class RecommendationType {
-// public:
-// 	RecommendationType() = default;
-// private:
-// 	int id;
-// 	std::string description;
-// };
+class RecommendationType {
+public:
+	RecommendationType() = default;
 
-namespace RecommendationTypes {
-	enum class Type {
-		OF,
-		CLASSIC,
-		RANDOM
-	};
+	void setId(int id);
+	void setName(std::string name);
+	void setDescription(std::string description);
 
-	static const std::map<Type, std::string> typesStr = {
-		{ Type::OF, "OF" },
-		{ Type::CLASSIC, "CLASSIC" },
-		{ Type::RANDOM, "RANDOM" }
-	};
+	std::string toString() const;
 
-	inline std::string toString(const Type type) {
-		return typesStr.at(type);
-	}
-}
+	class RecommendationTypeBuilder;
+	static RecommendationTypeBuilder builder();
+
+private:
+	int id_ = 0;
+	std::string name_ = "";
+	std::string description_ = "";
+};
+
+class RecommendationType::RecommendationTypeBuilder {
+public:
+	RecommendationTypeBuilder& id(int id);
+	RecommendationTypeBuilder& name(std::string name);
+	RecommendationTypeBuilder& description(std::string description);
+	RecommendationType build() const;
+
+private:
+	int id_;
+	std::string name_;
+	std::string description_;
+};

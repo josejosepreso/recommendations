@@ -17,6 +17,7 @@ add_executable(recommendations
 	src/reports/OFRecommendationsReport.cpp
 	src/dao/RecommendationDAO.cpp
 	src/util/DBConnection.cpp
+	src/domain/RecommendationType.cpp
 )
 
 target_link_libraries(recommendations pqxx)

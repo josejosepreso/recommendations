@@ -3,10 +3,10 @@
 #include "conditions/UserConditions.hpp"
 
 namespace {
-	const Recommendation r1(1, "recommendation 1", RecommendationTypes::Type::OF);
-	const Recommendation r2(2, "recommendation 2", RecommendationTypes::Type::RANDOM);
-	const Recommendation r3(3, "recommendation 2.1", RecommendationTypes::Type::RANDOM);
-	const Recommendation r4(4, "recommendation 3", RecommendationTypes::Type::CLASSIC);
+	const Recommendation r1(1, "recommendation 1", RecommendationType{});
+	const Recommendation r2(2, "recommendation 2", RecommendationType{});
+	const Recommendation r3(3, "recommendation 2.1", RecommendationType{});
+	const Recommendation r4(4, "recommendation 3", RecommendationType{});
 
 	std::map<Recommendation, UserPredicate> makeRecommendationsByRole() {
 		return {

@@ -4,9 +4,6 @@
 #include "domain/Recommendation.hpp"
 
 #include <map>
-#include <vector>
-
-using Recommendations = std::vector<Recommendation>;
 
 class RecommendationRepository {
 public:
