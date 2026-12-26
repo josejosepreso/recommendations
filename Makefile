@@ -1,10 +1,18 @@
-GCC = g++
-FLAGS = -std=c++20 -pedantic -Wall -Wextra -Iinclude
-SOURCES = $(shell find src -name '*.cpp')
+CXX ?= g++
+CXXFLAGS ?= -std=c++20 -pedantic -Wall -Wextra
+CPPFLAGS ?= -Iinclude
+LDLIBS ?= -lpqxx
+SOURCES := $(shell find src -name '*.cpp')
+HEADERS := $(shell find include -name '*.hpp')
+TARGET := recommendations
 
-all: a.out
+all: $(TARGET)
 
-a.out: $(SOURCES)
-	$(GCC) $(FLAGS) $(SOURCES) -o a.out
+$(TARGET): $(SOURCES) $(HEADERS)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDFLAGS) $(LDLIBS) -o $@
 
+.PHONY: all clean main
 main: all
+
+clean:
+	rm -f $(TARGET)

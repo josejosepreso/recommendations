@@ -9,7 +9,6 @@ public:
 
 protected:
     DBConnection(const std::string uri);
-    void setConnection(pqxx::connection cx);
 
 private:
     static DBConnection instance_;
