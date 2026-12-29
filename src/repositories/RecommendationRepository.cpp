@@ -18,7 +18,16 @@ namespace {
 		{ 3, UserConditions::allOf({
 				UserConditions::isPower
 			})
-		}
+		},
+		{ 4, UserConditions::allOf({}) },
+		{ 5, UserConditions::allOf({}) },
+		{ 6, UserConditions::allOf({}) },
+		{ 7, UserConditions::allOf({}) },
+		{ 8, UserConditions::allOf({}) },
+		{ 9, UserConditions::allOf({}) },
+		{ 10, UserConditions::allOf({}) },
+		{ 11, UserConditions::allOf({}) },
+		{ 12, UserConditions::allOf({}) }
 	};
 
 	std::map<Recommendation, UserPredicate> makeRecommendationsByRole() {

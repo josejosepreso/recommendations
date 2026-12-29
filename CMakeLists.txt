@@ -21,6 +21,7 @@ add_executable(recommendations
 	src/dao/RecommendationDAO.cpp
 	src/dao/UserDAO.cpp
 	src/util/DBConnection.cpp
+	src/util/RecommendationsUtils.cpp
 )
 
 target_link_libraries(recommendations pqxx)
